@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Brasa Burger | Hambúrguer artesanal</title>
+<meta name="claude:search" content="Site de uma lanchonete de hambúrguer fictícia chamada Brasa Burger, em página única, com hambúrguer em 3D feito de camadas que se separam ao rolar a página e giram com o dedo ou o mouse, cardápio com cards que inclinam em 3D, horários e contato. Visual escuro com laranja e amarelo. Também conhecido como site de hamburgueria ou landing page de lanchonete.">
+<style>
+:root{--bg:#140d0a;--card:#241711;--text:#fff4e6;--muted:#c9a98c;--fire:#ff6a1a;--gold:#ffc23d;--line:#3a2519;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:1.2rem;color:var(--gold);letter-spacing:.5px}
+nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-size:.9rem}
+nav a:hover{color:var(--gold)}
+main{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;perspective:900px;padding:30px 0}
+.big{position:relative;transform-style:preserve-3d}
+.big h1{margin:0;font-size:clamp(2.6rem,12vw,5rem);line-height:1;font-weight:900;text-transform:uppercase;background:linear-gradient(90deg,var(--fire),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;transform:translate3d(calc(var(--mx,0)*-16px),calc(var(--my,0)*-10px),60px);text-shadow:0 0 1px transparent}
+.big .ghost{position:absolute;inset:0;font-size:clamp(5rem,26vw,11rem);font-weight:900;color:rgba(255,106,26,.09);display:flex;align-items:center;justify-content:center;transform:translate3d(calc(var(--mx,0)*24px),calc(var(--my,0)*16px),-120px);pointer-events:none;white-space:nowrap}
+.sub{color:var(--muted);max-width:420px;margin:10px auto 0;transform:translate3d(calc(var(--mx,0)*-8px),0,30px)}
+.scene{perspective:900px;margin:22px 0 10px;height:300px;touch-action:pan-y}
+.stack{position:relative;width:240px;height:280px;margin:0 auto;transform-style:preserve-3d;will-change:transform}
+.l{position:absolute;left:50%;width:230px;margin-left:-115px;transform:translate3d(0,calc(var(--i)*var(--sep,0px)),calc(var(--i)*-8px));box-shadow:0 10px 18px rgba(0,0,0,.45)}
+.bt{top:20px;height:80px;border-radius:115px 115px 22px 22px;background:radial-gradient(ellipse 6px 3px at 28% 38%,#fff1c2 95%,transparent),radial-gradient(ellipse 6px 3px at 50% 24%,#fff1c2 95%,transparent),radial-gradient(ellipse 6px 3px at 72% 40%,#fff1c2 95%,transparent),radial-gradient(ellipse 6px 3px at 38% 60%,#fff1c2 95%,transparent),radial-gradient(ellipse 6px 3px at 62% 62%,#fff1c2 95%,transparent),linear-gradient(#f0b04a,#c47a1d);--i:-3}
+.le{top:98px;height:26px;border-radius:50% 50% 50% 50%/70% 70% 40% 40%;background:#58b542;--i:-2}
+.to{top:118px;height:20px;border-radius:12px;background:#e03a2a;--i:-1}
+.ch{top:132px;height:26px;background:#ffc93c;clip-path:polygon(0 0,100% 0,100% 55%,86% 55%,79% 100%,69% 55%,0 55%);box-shadow:none;--i:0}
+.pa{top:148px;height:46px;border-radius:14px;background:linear-gradient(#6b3a22,#3d1f10);--i:1}
+.bb{top:190px;height:44px;border-radius:12px 12px 60px 60px;background:linear-gradient(#e29a35,#b36a14);--i:2}
+.btn{display:inline-block;margin-top:14px;padding:14px 28px;border-radius:999px;background:linear-gradient(90deg,var(--fire),var(--gold));color:#2a1204;font-weight:800;text-decoration:none;box-shadow:0 0 26px rgba(255,106,26,.4)}
+section{padding:40px 0}
+h2{font-size:1.6rem;margin:0 0 18px;color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;perspective:900px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;transform-style:preserve-3d;transition:transform .15s ease-out;position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,194,61,.18),transparent 55%);pointer-events:none}
+.ico{font-size:2.6rem;display:block;transform:translateZ(46px);filter:drop-shadow(0 8px 6px rgba(0,0,0,.5))}
+.card h3{margin:8px 0 4px;transform:translateZ(26px)}
+.card p{margin:0;color:var(--muted);font-size:.92rem;transform:translateZ(14px)}
+.price{margin-top:10px;font-weight:800;font-size:1.3rem;color:var(--fire);transform:translateZ(30px)}
+.rv{opacity:0;transform:translateY(34px) rotateX(-14deg);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+.hours{list-style:none;margin:0;padding:0}
+.hours li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+footer{text-align:center;color:var(--muted);padding:30px 20px;border-top:1px solid var(--line);margin-top:20px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="logo">🔥 BRASA BURGER</div><nav><a href="#menu">Cardápio</a><a href="#contato">Contato</a></nav></header>
+<main>
+  <div class="hero" id="hero">
+    <div class="big"><div class="ghost">SMASH</div><h1>Smash<br>na brasa</h1></div>
+    <p class="sub">Arraste o dedo ou mexa o mouse e role a página pra desmontar o hambúrguer.</p>
+    <div class="scene"><div class="stack" id="stack">
+      <div class="l bt"></div><div class="l le"></div><div class="l to"></div><div class="l ch"></div><div class="l pa"></div><div class="l bb"></div>
+    </div></div>
+    <a class="btn" href="#contato">Pedir agora</a>
+  </div>
+
+  <section id="menu">
+    <h2 class="rv">Cardápio</h2>
+    <div class="grid">
+      <div class="card rv"><span class="ico">🍔</span><h3>Clássico</h3><p>Pão macio, burger 150 g, queijo, alface e tomate.</p><div class="price">R$ 22</div></div>
+      <div class="card rv"><span class="ico">🥓</span><h3>Cheddar Bacon</h3><p>Duplo cheddar, bacon crocante e molho da casa.</p><div class="price">R$ 28</div></div>
+      <div class="card rv"><span class="ico">🧀</span><h3>Duplo Smash</h3><p>Dois smashes prensados na chapa com queijo derretido.</p><div class="price">R$ 32</div></div>
+      <div class="card rv"><span class="ico">🌱</span><h3>Veggie</h3><p>Burger de grão-de-bico, rúcula e maionese de ervas.</p><div class="price">R$ 24</div></div>
+      <div class="card rv"><span class="ico">🍟</span><h3>Batata rústica</h3><p>Porção crocante com sal e páprica.</p><div class="price">R$ 14</div></div>
+      <div class="card rv"><span class="ico">🥤</span><h3>Milkshake</h3><p>Chocolate, morango ou ovomaltine.</p><div class="price">R$ 16</div></div>
+    </div>
+    <p class="rv" style="color:var(--muted);font-size:.85rem">Preços de exemplo para o teste.</p>
+  </section>
+
+  <section>
+    <h2 class="rv">Horário</h2>
+    <ul class="hours rv">
+      <li><span>Terça a quinta</span><span>18h às 23h</span></li>
+      <li><span>Sexta e sábado</span><span>18h à 1h</span></li>
+      <li><span>Domingo</span><span>17h às 23h</span></li>
+      <li><span>Segunda</span><span>Fechado</span></li>
+    </ul>
+  </section>
+
+  <section id="contato">
+    <h2 class="rv">Contato</h2>
+    <div class="grid">
+      <div class="card rv"><h3>WhatsApp</h3><p>(00) 00000-0000</p></div>
+      <div class="card rv"><h3>Instagram</h3><p>@brasaburger</p></div>
+      <div class="card rv"><h3>Endereço</h3><p>Rua Exemplo, 123, Centro</p></div>
+    </div>
+  </section>
+</main>
+<footer>Brasa Burger · Dados de exemplo para teste · Site criado pela Pixelar</footer>
+<script>
+(function(){
+  var root=document.documentElement,stack=document.getElementById("stack"),hero=document.getElementById("hero");
+  var tx=0,ty=0,cx=-8,cy=0,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  function aim(x,y){ty=x*50;tx=-8-y*30;root.style.setProperty("--mx",x.toFixed(3));root.style.setProperty("--my",y.toFixed(3))}
+  addEventListener("pointermove",function(e){aim(e.clientX/innerWidth-.5,e.clientY/innerHeight-.5)},{passive:true});
+  addEventListener("deviceorientation",function(e){if(e.gamma==null)return;aim(Math.max(-.5,Math.min(.5,e.gamma/70)),Math.max(-.5,Math.min(.5,(e.beta-45)/100)))});
+  function loop(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;stack.style.transform="rotateX("+cx+"deg) rotateY("+cy+"deg)";requestAnimationFrame(loop)}
+  if(!reduce)loop();
+  function onScroll(){var p=Math.min(1,scrollY/(innerHeight*.75));root.style.setProperty("--sep",(p*36)+"px")}
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+  document.querySelectorAll(".card").forEach(function(c){
+    c.addEventListener("pointermove",function(e){if(reduce)return;var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+      c.style.transform="perspective(700px) rotateX("+((.5-y)*16)+"deg) rotateY("+((x-.5)*16)+"deg)";c.style.setProperty("--gx",x*100+"%");c.style.setProperty("--gy",y*100+"%")});
+    c.addEventListener("pointerleave",function(){c.style.transform=""});
+  });
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
